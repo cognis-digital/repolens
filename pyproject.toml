@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repolens"
+version = "0.1.0"
+description = "Deterministic, token-budgeted, AST-aware context packs for LLM agents, with hash-chained provenance."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Cognis Digital" }]
+keywords = [
+    "context",
+    "llm",
+    "ast",
+    "tokenizer",
+    "provenance",
+    "mcp",
+    "determinism",
+    "code-map",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Utilities",
+]
+# Core has ZERO third-party runtime dependencies: standard library only.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+repolens = "repolens.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cognis-digital/repolens"
+
+[tool.setuptools.packages.find]
+include = ["repolens*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
